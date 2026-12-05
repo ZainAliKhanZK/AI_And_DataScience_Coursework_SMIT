@@ -1,5 +1,8 @@
 # ✦ Nova AI — Intelligent Chat Assistant
 
+
+🔗 **Live Demo:** [View Project](https://novaaibot.streamlit.app/)
+
 Nova AI is a modern, ChatGPT-inspired AI chatbot built using Python, Streamlit, LangChain, and Groq. It provides an interactive conversational experience with a beautiful dark-themed interface, animated UI elements, dynamic AI model selection, and chat history.
 
 Ask questions, explore ideas, learn new concepts, and interact with AI through a simple yet elegant interface.
