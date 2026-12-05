@@ -1,5 +1,3 @@
-Writing
-
 # LangChain
 
 ## Introduction
