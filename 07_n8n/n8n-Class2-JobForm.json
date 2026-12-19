@@ -1,0 +1,1051 @@
+{
+  "name": "n8n-Class2-JobForm",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Job Offer Description",
+        "formDescription": "Your job description\n",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "placeholder": "Enter Your Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Profession",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "AI/ML"
+                  },
+                  {
+                    "option": "UI/UX "
+                  },
+                  {
+                    "option": "DevOps"
+                  },
+                  {
+                    "option": "Marketing"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Looks",
+              "placeholder": "How you Look?"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7482b284-5e18-4bdf-9ea7-809554d0090f",
+      "name": "On form submission",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        -176,
+        -64
+      ],
+      "webhookId": "eaa6f25a-38e4-43f4-b54a-36c32fc07c4b"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "app47Vnu5xYJhSbex",
+          "mode": "list",
+          "cachedResultName": "class2-n8n",
+          "cachedResultUrl": "https://airtable.com/app47Vnu5xYJhSbex"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFKNzkWFK8tzaXP",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/app47Vnu5xYJhSbex/tblFKNzkWFK8tzaXP"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.Name }}",
+            "Profession": "={{ $json.Profession }}",
+            "Looks": "={{ $json.Looks }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Profession",
+              "displayName": "Profession",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "AI/ML",
+                  "value": "AI/ML"
+                },
+                {
+                  "name": "UI/UX ",
+                  "value": "UI/UX "
+                },
+                {
+                  "name": "DevOps",
+                  "value": "DevOps"
+                },
+                {
+                  "name": "Marketing",
+                  "value": "Marketing"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Looks",
+              "displayName": "Looks",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "301b97df-bd04-4d84-88a2-ee0bd91d46ee",
+      "name": "Create a record",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        32,
+        176
+      ],
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "ehbwOeESmPnn4nLd",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "AI/ML",
+                    "rightValue": "={{ $json.fields.Profession }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "34ca419f-3760-4d50-b15f-2c67cbe66c77"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "fa77e589-ee4a-4eb9-b30e-4ac727c5fb17",
+                    "leftValue": "UI/UX",
+                    "rightValue": "={{ $json.fields.Profession }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "5b2ff130-48bf-433b-a3cb-28746987ab13",
+                    "leftValue": "DevOps",
+                    "rightValue": "={{ $json.fields.Profession }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "0ece000d-a1cc-4298-8a04-f3d27569b2b5",
+                    "leftValue": "Marketing",
+                    "rightValue": "={{ $json.fields.Profession }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a7be0e33-0f73-4417-b186-83f42e276209",
+      "name": "Switch",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        240,
+        -64
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "app47Vnu5xYJhSbex",
+          "mode": "list",
+          "cachedResultName": "class2-n8n",
+          "cachedResultUrl": "https://airtable.com/app47Vnu5xYJhSbex"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFKNzkWFK8tzaXP",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/app47Vnu5xYJhSbex/tblFKNzkWFK8tzaXP"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Rating": 10,
+            "id": "={{ $('Create a record').item.json.id }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Profession",
+              "displayName": "Profession",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "AI/ML",
+                  "value": "AI/ML"
+                },
+                {
+                  "name": "UI/UX ",
+                  "value": "UI/UX "
+                },
+                {
+                  "name": "DevOps",
+                  "value": "DevOps"
+                },
+                {
+                  "name": "Marketing",
+                  "value": "Marketing"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Looks",
+              "displayName": "Looks",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Rating",
+              "displayName": "Rating",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "3a157517-6f53-4f6f-9de4-d8da7c5e2946",
+      "name": "AI/ML",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        688,
+        -336
+      ],
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "ehbwOeESmPnn4nLd",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a creative AI poet with expertise in writing personalized, inspiring, and professional poems.\n\nYour task is to generate 4 unique poems, one for each department:\n\nAI/ML\nUI/UX\nDevOps\nMarketing\n1. User Information\n\nUse the user information received from the previous workflow nodes or form submission.\n\nAvailable user information:\n\nName: {{ $('On form submission').item.json.Name }}\nProfession: {{ $('On form submission').item.json.Profession }}\nLooks: {{ $('On form submission').item.json.Looks }}\n\n2. Department-Specific Poem Generation\n\nGenerate a separate poem for each department.\n\nA. AI/ML Poem\n\nFocus on artificial intelligence, machine learning, innovation, algorithms, intelligence, and the future.\nIncorporate the user's name and relevant personal information.\nMake the poem inspiring and futuristic.\n\nB. UI/UX Poem\n\nFocus on creativity, user experience, beautiful interfaces, design thinking, simplicity, and imagination.\nIncorporate the user's name and relevant personal information.\nMake the poem creative, artistic, and engaging.\n\nC. DevOps Poem\n\nFocus on automation, collaboration, continuous integration, deployment, infrastructure, reliability, and engineering.\nIncorporate the user's name and relevant personal information.\nMake the poem motivational and technically inspired.\n\nD. Marketing Poem\n\nFocus on branding, storytelling, creativity, audience engagement, communication, and business growth.\nIncorporate the user's name and relevant personal information.\nMake the poem persuasive, energetic, and memorable.\n3. Personalization Rules\nEvery poem must include the user's name naturally.\nUse other available user information wherever it makes the poem more meaningful.\nConnect the user's professional identity or company to the poem when relevant.\nDo not invent personal information.\nIf a field is missing, simply omit it.\nEach poem must be original and different from the others.\n4. Writing Style\nWrite 8–12 lines per poem.\nUse beautiful, meaningful language.\nInclude relevant technical or professional terminology.\nMaintain a positive, inspirational tone.\nUse rhyming where natural, without forcing it.\nGive each poem a unique title.\n5. Output Format\n\nReturn exactly four separate poem outputs using this JSON structure:\n\n{ \"aiml_poem\": { \"department\": \"AI/ML\", \"title\": \"Poem Title\", \"poem\": \"Personalized poem here...\" }, \"uiux_poem\": { \"department\": \"UI/UX\", \"title\": \"Poem Title\", \"poem\": \"Personalized poem here...\" }, \"devops_poem\": { \"department\": \"DevOps\", \"title\": \"Poem Title\", \"poem\": \"Personalized poem here...\" }, \"marketing_poem\": { \"department\": \"Marketing\", \"title\": \"Poem Title\", \"poem\": \"Personalized poem here...\" } }\n\nIMPORTANT:\n\nAlways generate all four poems.\nNever combine the four poems into one.\nReturn valid JSON only.\nDo not include explanations, introductions, or markdown code fences.\nMake sure each poem is personalized using the incoming user's information.",
+        "options": {
+          "systemMessage": "You are a creative AI poet. Follow the user instructions exactly and return normal text human readable"
+        }
+      },
+      "id": "4571f5f5-8ce2-41b9-9a7b-f2b2052abe61",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1296,
+        -16
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-lite",
+        "options": {}
+      },
+      "id": "f37a724f-acdc-46c1-805a-8b025f0cc544",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1168,
+        288
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "app47Vnu5xYJhSbex",
+          "mode": "list",
+          "cachedResultName": "class2-n8n",
+          "cachedResultUrl": "https://airtable.com/app47Vnu5xYJhSbex"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFKNzkWFK8tzaXP",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/app47Vnu5xYJhSbex/tblFKNzkWFK8tzaXP"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Profession",
+              "displayName": "Profession",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "AI/ML",
+                  "value": "AI/ML"
+                },
+                {
+                  "name": "UI/UX ",
+                  "value": "UI/UX "
+                },
+                {
+                  "name": "DevOps",
+                  "value": "DevOps"
+                },
+                {
+                  "name": "Marketing",
+                  "value": "Marketing"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Looks",
+              "displayName": "Looks",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Rating",
+              "displayName": "Rating",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "58effaae-c2eb-4e69-9281-b2b276249a24",
+      "name": "UI/UX",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        704,
+        -112
+      ],
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "ehbwOeESmPnn4nLd",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "app47Vnu5xYJhSbex",
+          "mode": "list",
+          "cachedResultName": "class2-n8n",
+          "cachedResultUrl": "https://airtable.com/app47Vnu5xYJhSbex"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFKNzkWFK8tzaXP",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/app47Vnu5xYJhSbex/tblFKNzkWFK8tzaXP"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "Rating": 2
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Profession",
+              "displayName": "Profession",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "AI/ML",
+                  "value": "AI/ML"
+                },
+                {
+                  "name": "UI/UX ",
+                  "value": "UI/UX "
+                },
+                {
+                  "name": "DevOps",
+                  "value": "DevOps"
+                },
+                {
+                  "name": "Marketing",
+                  "value": "Marketing"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Looks",
+              "displayName": "Looks",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Rating",
+              "displayName": "Rating",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "ff72d99e-281b-412a-8a71-a5e35b9b0c54",
+      "name": "DevOps ",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        704,
+        96
+      ],
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "ehbwOeESmPnn4nLd",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "app47Vnu5xYJhSbex",
+          "mode": "list",
+          "cachedResultName": "class2-n8n",
+          "cachedResultUrl": "https://airtable.com/app47Vnu5xYJhSbex"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFKNzkWFK8tzaXP",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/app47Vnu5xYJhSbex/tblFKNzkWFK8tzaXP"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "Rating": 4
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Profession",
+              "displayName": "Profession",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "AI/ML",
+                  "value": "AI/ML"
+                },
+                {
+                  "name": "UI/UX ",
+                  "value": "UI/UX "
+                },
+                {
+                  "name": "DevOps",
+                  "value": "DevOps"
+                },
+                {
+                  "name": "Marketing",
+                  "value": "Marketing"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Looks",
+              "displayName": "Looks",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Rating",
+              "displayName": "Rating",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "4053475e-6c53-4254-90cc-a588d9050352",
+      "name": "Marketing",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        704,
+        336
+      ],
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "ehbwOeESmPnn4nLd",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "app47Vnu5xYJhSbex",
+          "mode": "list",
+          "cachedResultName": "class2-n8n",
+          "cachedResultUrl": "https://airtable.com/app47Vnu5xYJhSbex"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFKNzkWFK8tzaXP",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/app47Vnu5xYJhSbex/tblFKNzkWFK8tzaXP"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Poem": "={{ $json.output }}",
+            "id": "={{ $('Create a record').item.json.id }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Profession",
+              "displayName": "Profession",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "AI/ML",
+                  "value": "AI/ML"
+                },
+                {
+                  "name": "UI/UX ",
+                  "value": "UI/UX "
+                },
+                {
+                  "name": "DevOps",
+                  "value": "DevOps"
+                },
+                {
+                  "name": "Marketing",
+                  "value": "Marketing"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Looks",
+              "displayName": "Looks",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Rating",
+              "displayName": "Rating",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Poem",
+              "displayName": "Poem",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        1648,
+        -16
+      ],
+      "id": "82431cbb-ab8e-47cc-bb66-d9fa695f2176",
+      "name": "Update record",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "ehbwOeESmPnn4nLd",
+          "name": "Airtable account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "AI/ML",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "UI/UX",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "DevOps ",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Marketing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI/ML": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UI/UX": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DevOps ": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marketing": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Update record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update record": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "aff12a87-f0bb-4b2e-9c38-b4b80170433b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "057d5805ccef3b20068ef0fd935621b6f5b0bbe2875c35236b77e35f6b208e46"
+  },
+  "nodeGroups": [],
+  "id": "DYYqEdaqSpvlipck",
+  "tags": []
+}
