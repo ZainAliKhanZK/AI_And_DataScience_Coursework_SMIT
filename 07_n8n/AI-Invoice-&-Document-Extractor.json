@@ -1,0 +1,524 @@
+{
+  "name": "AI Invoice & Document Extractor",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {
+          "q": "has:attachment filename:pdf"
+        },
+        "options": {
+          "downloadAttachments": true
+        }
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        -64
+      ],
+      "id": "ee1ea6c8-8125-44e9-aa81-9103be7cc3ca",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "IDgzR7qfEWd5ke3I",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "b561b452-8ce1-4c56-8fec-6ce92a0bf52c",
+              "leftValue": "={{ $binary.attachment_0.mimeType }}",
+              "rightValue": "application/pdf",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        224,
+        -64
+      ],
+      "id": "e8083a6f-8bae-44f6-8555-7514f2a09ace",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "attachment_0",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        -64
+      ],
+      "id": "4bca817b-c289-4427-92e4-b24383dce3fc",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.text }}",
+        "schemaType": "manual",
+        "inputSchema": "\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"vendor_name\": {\n      \"type\": [\"string\", \"null\"]\n    },\n    \"invoice_number\": {\n      \"type\": [\"string\", \"null\"]\n    },\n    \"invoice_date\": {\n      \"type\": [\"string\", \"null\"]\n    },\n    \"due_date\": {\n      \"type\": [\"string\", \"null\"]\n    },\n    \"currency\": {\n      \"type\": [\"string\", \"null\"]\n    },\n    \"subtotal\": {\n      \"type\": [\"number\", \"null\"]\n    },\n    \"tax_amount\": {\n      \"type\": [\"number\", \"null\"]\n    },\n    \"total_amount\": {\n      \"type\": [\"number\", \"null\"]\n    }\n  },\n  \"required\": [\n    \"vendor_name\",\n    \"invoice_number\",\n    \"invoice_date\",\n    \"due_date\",\n    \"currency\",\n    \"subtotal\",\n    \"tax_amount\",\n    \"total_amount\"\n  ],\n  \"additionalProperties\": false\n}\n",
+        "options": {
+          "systemPromptTemplate": "You are a professional invoice and financial document data extraction assistant.\n\nExtract the requested fields from the supplied invoice text.\n\nRules:\n\nExtract only information explicitly present in the document.\nNever invent or guess missing information.\nReturn null for missing or unreadable fields.\nPreserve invoice numbers exactly as written.\nConvert dates into YYYY-MM-DD format where possible.\nReturn monetary values as numbers without currency symbols or commas.\nIdentify the correct currency using its ISO code (PKR, USD, EUR, GBP, etc.).\nDo not confuse subtotal, tax, and total amount.\nDo not calculate missing amounts.\nIf the document is not an invoice or receipt, do not pretend it is one.\n\nAccuracy is more important than completeness."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        -64
+      ],
+      "id": "35836c90-c2c2-4ce1-b039-e912353a7007",
+      "name": "Information Extractor"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        744,
+        168
+      ],
+      "id": "f2ea55c5-ded4-4fb1-87b9-43725e3dce26",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3dfc6032-1f87-4a3b-beac-b91a503e01f8",
+              "name": "Vendor Name",
+              "value": "={{ $json.output.vendor_name }}",
+              "type": "string"
+            },
+            {
+              "id": "8de89363-f9e6-4488-b263-4cfe59850791",
+              "name": "Invoice Number",
+              "value": "={{ $json.output.invoice_number }}",
+              "type": "string"
+            },
+            {
+              "id": "9aa3b0c8-3ecc-4d09-9474-4a91c0ad9471",
+              "name": "Invoice Date",
+              "value": "={{ $json.output.invoice_date }}",
+              "type": "string"
+            },
+            {
+              "id": "cd8e6cb9-c864-4a29-a76e-1d9539c25f30",
+              "name": "Due Date",
+              "value": "={{ $json.output.due_date }}",
+              "type": "string"
+            },
+            {
+              "id": "54df3550-e527-4174-a3d9-db69a42d089f",
+              "name": "Currency",
+              "value": "={{ $json.output.currency }}",
+              "type": "string"
+            },
+            {
+              "id": "3961d5dc-765e-482f-ba34-fa0ec3b189bc",
+              "name": "Subtotal",
+              "value": "={{ $json.output.subtotal }}",
+              "type": "number"
+            },
+            {
+              "id": "2fd338fb-2cb5-4736-bf04-368ec341beeb",
+              "name": "Tax Amount",
+              "value": "={{ $json.output.tax_amount }}",
+              "type": "number"
+            },
+            {
+              "id": "a807b63b-704f-496f-a0a0-80849c1c8739",
+              "name": "Total Amount",
+              "value": "={{ $json.output.total_amount }}",
+              "type": "number"
+            },
+            {
+              "id": "899df604-0829-437c-aa83-6fc8356c979a",
+              "name": "Payment Status",
+              "value": "Unverified",
+              "type": "string"
+            },
+            {
+              "id": "08559bbd-86e0-4eb0-9568-f68eb8abfeb5",
+              "name": "Processing Status",
+              "value": "Needs Review",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1024,
+        -64
+      ],
+      "id": "6db7e7b6-c8c0-4b6d-ac59-289215fb0f30",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "d102bd99-b1ea-417c-9690-7ec963e05a76",
+              "leftValue": "={{ $json['Total Amount'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "number",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "b15c9a0f-95f4-43fd-bf1f-bfc85d3f54c4",
+              "leftValue": "={{ $json['Invoice Number'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1248,
+        -64
+      ],
+      "id": "c4d110d4-8d09-448b-a80a-42f49f19f8aa",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1dXoAI9cuHJYFLjsgJs20NZoTEEtd6E4OAXN0GFDCI5k",
+          "mode": "list",
+          "cachedResultName": "AI Invoice Management System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dXoAI9cuHJYFLjsgJs20NZoTEEtd6E4OAXN0GFDCI5k/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Invoices",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dXoAI9cuHJYFLjsgJs20NZoTEEtd6E4OAXN0GFDCI5k/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Vendor Name": "={{ $json['Vendor Name'] }}",
+            "Invoice Number": "={{ $json['Invoice Number'] }}",
+            "Invoice Date": "={{ $json['Invoice Date'] }}",
+            "Due Date": "={{ $json['Due Date'] }}",
+            "Currency": "={{ $json.Currency }}",
+            "Subtotal": "={{ $json.Subtotal }}",
+            "Tax Amount": "={{ $json['Tax Amount'] }}",
+            "Total Amount": "={{ $json['Total Amount'] }}",
+            "Payment Status": "={{ $json['Payment Status'] }}",
+            "Source Email": "={{ $('Gmail Trigger').item.json.subject }}",
+            "Processing Status": "Pending"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Vendor Name",
+              "displayName": "Vendor Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Invoice Number",
+              "displayName": "Invoice Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Invoice Date",
+              "displayName": "Invoice Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Due Date",
+              "displayName": "Due Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Currency",
+              "displayName": "Currency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Subtotal",
+              "displayName": "Subtotal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Tax Amount",
+              "displayName": "Tax Amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Total Amount",
+              "displayName": "Total Amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Payment Status",
+              "displayName": "Payment Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Source Email",
+              "displayName": "Source Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Processing Status",
+              "displayName": "Processing Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1472,
+        -64
+      ],
+      "id": "0939693f-eadc-4820-a89c-8f7efd34a8ad",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "x1Ssgnitey6kVMic",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -16,
+        160
+      ],
+      "id": "fe6a004c-4418-4a4e-be2f-0e6fb960cbf9",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Information Extractor": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "2badd7c5-fc35-46d2-bbc8-7c76ea6c1fcd",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "057d5805ccef3b20068ef0fd935621b6f5b0bbe2875c35236b77e35f6b208e46"
+  },
+  "nodeGroups": [],
+  "id": "aUvu4pdzijPsCch0",
+  "tags": []
+}
